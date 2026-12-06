@@ -1,0 +1,10 @@
+2026-12-05 21:19:30,942 | INFO | Hashed file: test_folder\file1.txt
+2026-12-05 21:19:30,942 | INFO | Hashed file: test_folder\file2.txt
+2026-12-05 21:19:30,942 | INFO | Hashed file: test_folder\file3.txt
+2026-12-05 21:19:30,943 | INFO | Hashed file: test_folder\file4.txt
+2026-12-05 21:19:30,943 | INFO | Hashed file: test_folder\file5.txt
+2026-12-05 21:21:53,866 | INFO | Hashed file: test_folder\file1.txt
+2026-12-05 21:21:53,866 | INFO | Hashed file: test_folder\file2.txt
+2026-12-05 21:21:53,866 | INFO | Hashed file: test_folder\file3.txt
+2026-12-05 21:21:53,866 | INFO | Hashed file: test_folder\file4.txt
+2026-12-05 21:21:53,866 | INFO | Hashed file: test_folder\file5.txt
