@@ -247,17 +247,25 @@ Through this project I learned:
 - Reading files in binary mode
 - Error handling techniques
 - Logging security-related events
-- File integrity monitoring concepts
+- File Integrity Monitoring (FIM) concepts
+- Building and managing hash baselines
+- Detecting added, modified, and deleted files
+- Working with JSON for data storage
+- Writing automated tests using Pytest
+- Comparing snapshots to identify integrity changes
 
 ---
 
 ## Future Improvements
 
-- Baseline creation and comparison
 - Real-time file monitoring
-- Alert generation
+- File change alerts and notifications
+- Ignore rules for temporary and system files
+- Configurable monitoring policies
 - Dashboard visualization
-- Integrity reports
+- Integrity report generation
+- Timeline-based change tracking
+- Enhanced logging and analytics
 
 These enhancements will be implemented in future phases of the FileWatch project.
 
