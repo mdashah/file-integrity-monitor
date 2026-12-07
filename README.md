@@ -177,27 +177,54 @@ This property is known as the Avalanche Effect and is one of the reasons cryptog
 
 ## Example Usage
 
-Run:
+### Create a Baseline
 
-python filewatch.py
+```bash
+python filewatch.py baseline
+```
 
 Example Output:
 
-[FILE] file1.txt
+```text
+[+] Baseline created successfully.
+[+] Saved to baseline.json
+```
 
-[SHA256] 4fda6f98f8c66d...
+### Check File Integrity
+
+```bash
+python filewatch.py check
+```
+
+Example Output:
+
+```text
+[ADDED FILES]
+  - new-file.txt
+
+[MODIFIED FILES]
+  - file1.txt
+
+[DELETED FILES]
+  - file5.txt
+```
 
 ---
 
 ## Logging
 
-All file hashing activities and errors are recorded inside:
+All file hashing activities, baseline operations, and change detection events are recorded in:
 
+```text
 filewatch.log
+```
 
 Example Log Entry:
 
-2026-12-05 10:30:45 | INFO | Hashed file: test_folder/file1.txt
+```text
+2026-12-05 10:30:45 | INFO | Baseline saved
+2026-12-05 10:31:12 | INFO | Added=1 Modified=1 Deleted=1
+```
 
 ---
 
