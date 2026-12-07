@@ -1,0 +1,96 @@
+from pathlib import Path
+from filewatch import (
+    hash_file,
+    build_snapshot,
+    compare_snapshots
+)
+
+
+def test_hash_file(tmp_path):
+    file = tmp_path / "test.txt"
+    file.write_text("hello")
+
+    result = hash_file(file)
+
+    assert result is not None
+    assert len(result) == 64
+
+
+def test_build_snapshot(tmp_path):
+    file1 = tmp_path / "file1.txt"
+    file2 = tmp_path / "file2.txt"
+
+    file1.write_text("hello")
+    file2.write_text("world")
+
+    snapshot = build_snapshot(tmp_path)
+
+    assert len(snapshot) == 2
+    assert "file1.txt" in snapshot
+    assert "file2.txt" in snapshot
+
+
+def test_added_file():
+    old = {
+        "file1.txt": "hash1"
+    }
+
+    new = {
+        "file1.txt": "hash1",
+        "file2.txt": "hash2"
+    }
+
+    added, modified, deleted = compare_snapshots(old, new)
+
+    assert added == ["file2.txt"]
+    assert modified == []
+    assert deleted == []
+
+
+def test_deleted_file():
+    old = {
+        "file1.txt": "hash1",
+        "file2.txt": "hash2"
+    }
+
+    new = {
+        "file1.txt": "hash1"
+    }
+
+    added, modified, deleted = compare_snapshots(old, new)
+
+    assert added == []
+    assert modified == []
+    assert deleted == ["file2.txt"]
+
+
+def test_modified_file():
+    old = {
+        "file1.txt": "hash1"
+    }
+
+    new = {
+        "file1.txt": "hash2"
+    }
+
+    added, modified, deleted = compare_snapshots(old, new)
+
+    assert added == []
+    assert modified == ["file1.txt"]
+    assert deleted == []
+
+
+def test_no_changes():
+    old = {
+        "file1.txt": "hash1"
+    }
+
+    new = {
+        "file1.txt": "hash1"
+    }
+
+    added, modified, deleted = compare_snapshots(old, new)
+
+    assert added == []
+    assert modified == []
+    assert deleted == []

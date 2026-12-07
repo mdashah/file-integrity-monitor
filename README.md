@@ -1,4 +1,4 @@
-# FileWatch - File Integrity Monitor
+# 🔐 FileWatch - File Integrity Monitor
 
 ![Python](https://img.shields.io/badge/Python-3.8+-blue)
 ![License](https://img.shields.io/badge/Status-Learning_Project-green)
@@ -9,55 +9,136 @@ The project demonstrates how cryptographic hashing can be used to verify file in
 
 ---
 
+## Project Progress
+
+### Week 1 ✅
+- SHA-256 File Hashing
+- Colored Terminal Output
+- Activity Logging
+- Error Handling
+
+### Week 2 ✅
+- Baseline Creation
+- File Change Detection
+- Added / Modified / Deleted Tracking
+- JSON-Based State Storage
+- Automated Testing (6 Tests Passed)
+
+### Week 3 ⏳
+- Continuous Monitoring
+- Alert Generation
+- Ignore Rules
+
+### Week 4 ⏳
+- Dashboard
+- Integrity Reports
+- Security Analytics
+
+---
+
 ## Features
 
+### File Integrity Monitoring
+
 - SHA-256 file hashing
-- Automatic scanning of all files in a folder
+- Baseline creation and storage
+- File integrity verification
+- Added file detection
+- Modified file detection
+- Deleted file detection
+
+### Monitoring & Logging
+
+- Automatic folder scanning
+- Recursive subfolder support
+- Activity logging
 - Colored terminal output
 - Error handling for missing or inaccessible files
-- Activity logging
-- Demonstrates the Avalanche Effect in cryptographic hashing
+- JSON-based baseline storage
+
+### Quality Assurance
+
+- Automated testing with Pytest
+- 6 passing test cases
+
+### Security Concepts Demonstrated
+
+- Cryptographic hashing
+- File Integrity Monitoring (FIM)
+- Change detection
+- Baseline comparison
+- Avalanche Effect
 
 ---
 
 ## Screenshots
 
-### Initial Scan
+### Week 1 - Initial SHA-256 Scan
 
 ![Initial Scan](screenshots/before_change.png)
 
-The tool calculates SHA-256 hashes for all files in the test folder.
+The tool calculates SHA-256 hashes for all files in the monitored folder.
 
-### After One-Character Change
+---
+
+### Week 1 - Hash Change Demonstration
 
 ![After Change](screenshots/after_change.png)
 
-After modifying a single character in file1.txt, a completely different SHA-256 hash is generated.
+A one-character modification produces a completely different SHA-256 hash, demonstrating the Avalanche Effect.
+
+---
+
+### Week 2 - Baseline Creation
+
+![Baseline Created](screenshots/baseline_created.png)
+
+A baseline snapshot of file hashes is generated and stored in `baseline.json`.
+
+---
+
+### Week 2 - Change Detection
+
+![Changes Detected](screenshots/changes_detected.png)
+
+The tool compares the current folder state against the baseline and detects added, modified, and deleted files.
+
+---
+
+### Week 2 - Automated Testing
+
+![Automated Tests](screenshots/pytest_tests_passed.png)
+
+Pytest validates hashing, snapshot creation, file addition, modification, deletion, and no-change scenarios with all tests passing successfully.
 
 ---
 
 ## Project Structure
 
 ```text
-filewatch/
+file-integrity-monitor/
 │
 ├── screenshots/
 │   ├── before_change.png
-│   └── after_change.png
+│   ├── after_change.png
+│   ├── baseline_created.png
+│   ├── changes_detected.png
+│   └── pytest_tests_passed.png
 │
 ├── test_folder/
 │   ├── file1.txt
 │   ├── file2.txt
 │   ├── file3.txt
 │   ├── file4.txt
-│   └── file5.txt
+│   └── new-file.txt
 │
 ├── .gitignore
+├── baseline.json
+├── README.md
 ├── requirements.txt
 ├── filewatch.log
 ├── filewatch.py
-└── README.md
-
+└── test_filewatch.py
 ```
 
 ---
@@ -65,8 +146,8 @@ filewatch/
 ### Installation
 
 ```bash
-git clone https://github/mdashah/file-integrity-monitor.git
-cd filewatch
+git clone https://github.com/mdashah/file-integrity-monitor.git
+cd file-integrity-monitor
 pip install -r requirements.txt
 ```
 
@@ -76,6 +157,7 @@ pip install -r requirements.txt
 
 - Python 3.8+
 - colorama
+- pytest
 
 Install dependencies:
 
