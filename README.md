@@ -24,10 +24,13 @@ The project demonstrates how cryptographic hashing can be used to verify file in
 - JSON-Based State Storage
 - Automated Testing (6 Tests Passed)
 
-### Week 3 ⏳
+### Week 3 ✅
 - Continuous Monitoring
+- Watch Mode
+- Real-Time Change Detection
 - Alert Generation
 - Ignore Rules
+- Enhanced Logging
 
 ### Week 4 ⏳
 - Dashboard
@@ -68,6 +71,8 @@ The project demonstrates how cryptographic hashing can be used to verify file in
 - Change detection
 - Baseline comparison
 - Avalanche Effect
+- Continuous monitoring
+- Security event logging
 
 ---
 
@@ -113,6 +118,31 @@ Pytest validates hashing, snapshot creation, file addition, modification, deleti
 
 ---
 
+#### Week 3 - Watch Mode
+
+![Watch Mode](screenshots/watch_mode_started.png)
+
+FileWatch continuously monitors the configured directory for integrity changes.
+
+---
+
+#### Week 3 - Real-Time Alerts
+
+![Alert Detected](screenshots/alert_detected.png)
+
+The monitoring engine generates alerts whenever files are added, modified, or deleted.
+
+---
+
+#### Week 3 - Monitoring Logs
+
+![Monitoring Log](screenshots/monitoring_log.png)
+
+All monitoring events and alerts are recorded in filewatch.log for auditing and review purposes.
+
+---
+
+
 ## Project Structure
 
 ```text
@@ -123,6 +153,9 @@ file-integrity-monitor/
 │   ├── after_change.png
 │   ├── baseline_created.png
 │   ├── changes_detected.png
+│   ├── watch_mode_started.png
+│   ├── alert_detected.png
+│   └── monitoring_log.png
 │   └── pytest_tests_passed.png
 │
 ├── test_folder/
@@ -134,6 +167,7 @@ file-integrity-monitor/
 │
 ├── .gitignore
 ├── baseline.json
+├── config.json
 ├── README.md
 ├── requirements.txt
 ├── filewatch.log
@@ -208,7 +242,21 @@ Example Output:
 [DELETED FILES]
   - file5.txt
 ```
+#### Start Continuous Monitoring
 
+```bash
+python filewatch.py watch
+```
+Example Output:
+
+```text
+[WATCH MODE STARTED]
+Monitoring: test_folder
+Scan Interval: 10 seconds
+[ALERT] Modified: file1.txt
+[ALERT] Added: new-file.txt
+[ALERT] Deleted: file2.txt
+```
 ---
 
 ## Logging
@@ -253,19 +301,22 @@ Through this project I learned:
 - Working with JSON for data storage
 - Writing automated tests using Pytest
 - Comparing snapshots to identify integrity changes
+- Continuous monitoring techniques
+- Security alert generation
+- Configuration management using JSON
+- Real-time file integrity monitoring
 
 ---
 
 ## Future Improvements
 
-- Real-time file monitoring
-- File change alerts and notifications
-- Ignore rules for temporary and system files
-- Configurable monitoring policies
 - Dashboard visualization
 - Integrity report generation
+- Security analytics
 - Timeline-based change tracking
-- Enhanced logging and analytics
+- Email notifications
+- Exportable monitoring reports
+
 
 These enhancements will be implemented in future phases of the FileWatch project.
 

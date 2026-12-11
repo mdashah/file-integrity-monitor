@@ -1,0 +1,7 @@
+{
+    "scan_interval": 10,
+    "ignore_files": [
+        "baseline.json",
+        "filewatch.log"
+    ]
+}

@@ -2,15 +2,17 @@ import hashlib
 import json
 import logging
 import sys
+import time
 from pathlib import Path
 
-from colorama import Fore, Style, init
+from colorama import Fore, init
 
 # Initialize Colorama
 init(autoreset=True)
 
 # Configuration
 BASELINE_FILE = "baseline.json"
+CONFIG_FILE = "config.json"
 TEST_FOLDER = "test_folder"
 CHUNK_SIZE = 4096
 
@@ -30,31 +32,69 @@ def hash_file(path):
     sha256 = hashlib.sha256()
 
     try:
-        with open(path, "rb") as f:
-            while chunk := f.read(CHUNK_SIZE):
+
+        with open(path, "rb") as file:
+
+            while chunk := file.read(CHUNK_SIZE):
                 sha256.update(chunk)
 
         return sha256.hexdigest()
 
     except FileNotFoundError:
+
         logging.error(f"File not found: {path}")
         print(Fore.RED + f"[ERROR] File not found: {path}")
 
     except PermissionError:
+
         logging.error(f"Permission denied: {path}")
         print(Fore.RED + f"[ERROR] Permission denied: {path}")
 
-    except Exception as e:
-        logging.error(str(e))
-        print(Fore.RED + f"[ERROR] {e}")
+    except Exception as error:
+
+        logging.error(str(error))
+        print(Fore.RED + f"[ERROR] {error}")
 
     return None
 
 
+def load_config():
+    """
+    Load config.json.
+    """
+
+    try:
+
+        with open(CONFIG_FILE, "r") as file:
+            return json.load(file)
+
+    except FileNotFoundError:
+
+        return {
+            "scan_interval": 10,
+            "ignore_files": []
+        }
+
+
+def is_ignored(relative_path, ignored_files):
+    """
+    Check if file should be ignored.
+    """
+
+    return Path(relative_path).name in ignored_files
+
+
 def build_snapshot(folder):
     """
-    Create snapshot of all files and hashes.
+    Build snapshot dictionary.
     """
+
+    config = load_config()
+
+    ignored_files = config.get(
+        "ignore_files",
+        []
+    )
 
     snapshot = {}
 
@@ -66,6 +106,12 @@ def build_snapshot(folder):
                 file.relative_to(folder)
             )
 
+            if is_ignored(
+                relative_path,
+                ignored_files
+            ):
+                continue
+
             file_hash = hash_file(file)
 
             if file_hash:
@@ -76,24 +122,30 @@ def build_snapshot(folder):
 
 def save_baseline(snapshot):
     """
-    Save snapshot to baseline.json
+    Save baseline.
     """
 
-    with open(BASELINE_FILE, "w") as f:
-        json.dump(snapshot, f, indent=4)
+    with open(BASELINE_FILE, "w") as file:
+
+        json.dump(
+            snapshot,
+            file,
+            indent=4
+        )
 
     logging.info("Baseline saved")
 
 
 def load_baseline():
     """
-    Load baseline.json
+    Load baseline.json.
     """
 
     try:
 
-        with open(BASELINE_FILE, "r") as f:
-            return json.load(f)
+        with open(BASELINE_FILE, "r") as file:
+
+            return json.load(file)
 
     except FileNotFoundError:
 
@@ -107,7 +159,7 @@ def load_baseline():
 
 def compare_snapshots(old, new):
     """
-    Compare baseline and current snapshot.
+    Compare snapshots.
     """
 
     old_files = set(old.keys())
@@ -118,19 +170,36 @@ def compare_snapshots(old, new):
 
     modified = []
 
-    for file in old_files & new_files:
+    for item in old_files & new_files:
 
-        if old[file] != new[file]:
-            modified.append(file)
+        if old[item] != new[item]:
+            modified.append(item)
 
     modified.sort()
 
     return added, modified, deleted
 
 
+def display_section(title, items, color):
+    """
+    Display output sections.
+    """
+
+    print("\n" + color + title)
+
+    if not items:
+
+        print("  None")
+        return
+
+    for item in items:
+
+        print(f"  - {item}")
+
+
 def create_baseline():
     """
-    Create baseline.json
+    Create baseline.json.
     """
 
     folder = Path(TEST_FOLDER)
@@ -150,7 +219,7 @@ def create_baseline():
 
     print(
         Fore.GREEN +
-        f"[+] Baseline created successfully."
+        "\n[+] Baseline created successfully."
     )
 
     print(
@@ -159,24 +228,9 @@ def create_baseline():
     )
 
 
-def display_section(title, items, color):
-    """
-    Pretty output helper.
-    """
-
-    print("\n" + color + title)
-
-    if not items:
-        print("  None")
-        return
-
-    for item in items:
-        print(f"  - {item}")
-
-
 def check_integrity():
     """
-    Compare current state to baseline.
+    Compare current snapshot with baseline.
     """
 
     baseline = load_baseline()
@@ -184,9 +238,9 @@ def check_integrity():
     if baseline is None:
         return
 
-    folder = Path(TEST_FOLDER)
-
-    current_snapshot = build_snapshot(folder)
+    current_snapshot = build_snapshot(
+        Path(TEST_FOLDER)
+    )
 
     added, modified, deleted = compare_snapshots(
         baseline,
@@ -200,7 +254,9 @@ def check_integrity():
             "\n[✓] No changes detected."
         )
 
-        logging.info("No changes detected")
+        logging.info(
+            "No changes detected"
+        )
 
         return
 
@@ -229,9 +285,100 @@ def check_integrity():
     )
 
 
+def alert(message):
+    """
+    Generate alert.
+    """
+
+    print(
+        Fore.MAGENTA +
+        f"\n[ALERT] {message}"
+    )
+
+    logging.warning(message)
+
+
+def watch():
+    """
+    Continuous monitoring mode.
+    """
+
+    config = load_config()
+
+    interval = config.get(
+        "scan_interval",
+        10
+    )
+
+    print(
+        Fore.CYAN +
+        "\n[WATCH MODE STARTED]"
+    )
+
+    print(
+        Fore.CYAN +
+        f"\nMonitoring: {TEST_FOLDER}"
+    )
+
+    print(
+        Fore.CYAN +
+        f"Scan Interval: {interval} seconds"
+    )
+
+    print(
+        Fore.YELLOW +
+        "\nPress CTRL+C to stop."
+    )
+
+    previous_snapshot = build_snapshot(
+        Path(TEST_FOLDER)
+    )
+
+    logging.info(
+        "Monitoring started"
+    )
+
+    try:
+
+        while True:
+
+            time.sleep(interval)
+
+            current_snapshot = build_snapshot(
+                Path(TEST_FOLDER)
+            )
+
+            added, modified, deleted = compare_snapshots(
+                previous_snapshot,
+                current_snapshot
+            )
+
+            for item in added:
+                alert(f"Added: {item}")
+
+            for item in modified:
+                alert(f"Modified: {item}")
+
+            for item in deleted:
+                alert(f"Deleted: {item}")
+
+            previous_snapshot = current_snapshot
+
+    except KeyboardInterrupt:
+
+        print(
+            Fore.RED +
+            "\nMonitoring stopped."
+        )
+
+        logging.info(
+            "Monitoring stopped"
+        )
+
+
 def show_help():
     """
-    Help menu.
+    Display help.
     """
 
     print(
@@ -247,6 +394,10 @@ def show_help():
 
     print(
         "  python filewatch.py check"
+    )
+
+    print(
+        "  python filewatch.py watch"
     )
 
 
@@ -266,6 +417,10 @@ def main():
     elif command == "check":
 
         check_integrity()
+
+    elif command == "watch":
+
+        watch()
 
     else:
 

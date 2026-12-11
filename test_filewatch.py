@@ -2,7 +2,8 @@ from pathlib import Path
 from filewatch import (
     hash_file,
     build_snapshot,
-    compare_snapshots
+    compare_snapshots,
+    is_ignored,
 )
 
 
@@ -94,3 +95,48 @@ def test_no_changes():
     assert added == []
     assert modified == []
     assert deleted == []
+
+
+def test_is_ignored_true():
+    ignored_files = [
+        "baseline.json",
+        "filewatch.log"
+    ]
+
+    assert is_ignored(
+        "baseline.json",
+        ignored_files
+    ) is True
+
+
+def test_is_ignored_false():
+    ignored_files = [
+        "baseline.json",
+        "filewatch.log"
+    ]
+
+    assert is_ignored(
+        "file1.txt",
+        ignored_files
+    ) is False
+
+
+def test_compare_snapshots_multiple_changes():
+    old = {
+        "file1.txt": "hash1",
+        "file2.txt": "hash2"
+    }
+
+    new = {
+        "file1.txt": "changed_hash",
+        "file3.txt": "hash3"
+    }
+
+    added, modified, deleted = compare_snapshots(
+        old,
+        new
+    )
+
+    assert added == ["file3.txt"]
+    assert modified == ["file1.txt"]
+    assert deleted == ["file2.txt"]

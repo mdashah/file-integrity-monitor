@@ -14,3 +14,9 @@
 2026-12-06 20:27:06,483 | INFO | Added=0 Modified=1 Deleted=0
 2026-12-06 20:31:19,582 | INFO | Baseline saved
 2026-12-06 20:33:14,573 | INFO | Added=1 Modified=1 Deleted=1
+2026-12-11 08:46:14,973 | INFO | Monitoring started
+2026-12-11 08:50:25,031 | WARNING | Modified: new-file.txt
+2026-12-11 08:51:25,054 | WARNING | Modified: file1.txt
+2026-12-11 08:52:35,076 | WARNING | Added: file5.txt
+2026-12-11 08:52:35,078 | WARNING | Deleted: new-file.txt
+2026-12-11 08:57:14,443 | INFO | Monitoring stopped
