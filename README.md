@@ -228,10 +228,14 @@ pip install -r requirements.txt
 - Python 3.8+
 - colorama
 - pytest
+- streamlit
+- pandas
 
-Install dependencies:
+Install all dependencies:
 
+```bash
 pip install -r requirements.txt
+```
 
 ---
 
