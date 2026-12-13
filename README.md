@@ -32,10 +32,12 @@ The project demonstrates how cryptographic hashing can be used to verify file in
 - Ignore Rules
 - Enhanced Logging
 
-### Week 4 ⏳
-- Dashboard
-- Integrity Reports
+### Task 4 ✅
+- Security Dashboard
+- Integrity Report Generation
 - Security Analytics
+- Log Visualization
+- Enhanced Test Coverage (12 Tests Passed)
 
 ---
 
@@ -50,19 +52,35 @@ The project demonstrates how cryptographic hashing can be used to verify file in
 - Modified file detection
 - Deleted file detection
 
+### Real-Time Monitoring
+
+- Continuous monitoring mode
+- Watch mode
+- Real-time alert generation
+- Recursive folder scanning
+- Configurable scan intervals
+- Ignore rules through configuration
+
+### Dashboard & Reporting
+
+- Interactive security dashboard
+- Integrity report generation
+- Log visualization
+- Security event summary
+- Monitoring statistics
+
 ### Monitoring & Logging
 
-- Automatic folder scanning
-- Recursive subfolder support
 - Activity logging
+- Alert logging
 - Colored terminal output
-- Error handling for missing or inaccessible files
+- Error handling
 - JSON-based baseline storage
 
 ### Quality Assurance
 
 - Automated testing with Pytest
-- 6 passing test cases
+- 12 passing test cases
 
 ### Security Concepts Demonstrated
 
@@ -70,9 +88,9 @@ The project demonstrates how cryptographic hashing can be used to verify file in
 - File Integrity Monitoring (FIM)
 - Change detection
 - Baseline comparison
-- Avalanche Effect
 - Continuous monitoring
 - Security event logging
+- Security analytics
 
 ---
 
@@ -142,6 +160,31 @@ All monitoring events and alerts are recorded in filewatch.log for auditing and 
 
 ---
 
+### Week 4 - Dashboard Overview
+
+![Dashboard Overview](screenshots/dashboard_overview.png)
+
+The dashboard provides monitoring statistics and security event summaries.
+
+### Week 4 - Dashboard Logs
+
+![Dashboard Logs](screenshots/dashboard_logs.png)
+
+Recent monitoring events are displayed in a visual format for quick analysis.
+
+### Week 4 - Report Generation
+
+![Report Generated](screenshots/report_generated.png)
+
+FileWatch generates integrity reports using collected monitoring logs.
+
+### Week 4 - Integrity Report
+
+![Integrity Report](screenshots/integrity_report.png)
+
+Generated reports provide a permanent record of monitoring events and security alerts.
+
+---
 
 ## Project Structure
 
@@ -149,30 +192,23 @@ All monitoring events and alerts are recorded in filewatch.log for auditing and 
 file-integrity-monitor/
 │
 ├── screenshots/
-│   ├── before_change.png
-│   ├── after_change.png
-│   ├── baseline_created.png
-│   ├── changes_detected.png
-│   ├── watch_mode_started.png
-│   ├── alert_detected.png
-│   └── monitoring_log.png
-│   └── pytest_tests_passed.png
+│
+├── reports/
 │
 ├── test_folder/
-│   ├── file1.txt
-│   ├── file2.txt
-│   ├── file3.txt
-│   ├── file4.txt
-│   └── new-file.txt
 │
-├── .gitignore
 ├── baseline.json
 ├── config.json
-├── README.md
-├── requirements.txt
 ├── filewatch.log
 ├── filewatch.py
-└── test_filewatch.py
+├── test_filewatch.py
+│
+├── dashboard.py
+├── report_generator.py
+│
+├── README.md
+├── requirements.txt
+└── .gitignore
 ```
 
 ---
@@ -217,61 +253,49 @@ This property is known as the Avalanche Effect and is one of the reasons cryptog
 python filewatch.py baseline
 ```
 
-Example Output:
-
-```text
-[+] Baseline created successfully.
-[+] Saved to baseline.json
-```
-
 ### Check File Integrity
 
 ```bash
 python filewatch.py check
 ```
 
-Example Output:
-
-```text
-[ADDED FILES]
-  - new-file.txt
-
-[MODIFIED FILES]
-  - file1.txt
-
-[DELETED FILES]
-  - file5.txt
-```
-#### Start Continuous Monitoring
+### Start Continuous Monitoring
 
 ```bash
 python filewatch.py watch
 ```
-Example Output:
 
-```text
-[WATCH MODE STARTED]
-Monitoring: test_folder
-Scan Interval: 10 seconds
-[ALERT] Modified: file1.txt
-[ALERT] Added: new-file.txt
-[ALERT] Deleted: file2.txt
+### Launch Dashboard
+
+```bash
+streamlit run dashboard.py
 ```
+
+### Generate Report
+
+```bash
+python report_generator.py
+```
+
 ---
 
 ## Logging
 
-All file hashing activities, baseline operations, and change detection events are recorded in:
+All file hashing activities, baseline operations, monitoring events, alerts, and integrity checks are recorded in:
 
 ```text
 filewatch.log
 ```
 
-Example Log Entry:
+Example Log Entries:
 
 ```text
 2026-12-05 10:30:45 | INFO | Baseline saved
-2026-12-05 10:31:12 | INFO | Added=1 Modified=1 Deleted=1
+2026-12-05 10:31:12 | INFO | Monitoring started
+2026-12-05 10:31:25 | WARNING | Modified: file1.txt
+2026-12-05 10:31:40 | WARNING | Added: file5.txt
+2026-12-05 10:31:48 | WARNING | Deleted: new-file.txt
+2026-12-05 10:32:10 | INFO | Monitoring stopped
 ```
 
 ---
@@ -300,27 +324,29 @@ Through this project I learned:
 - Detecting added, modified, and deleted files
 - Working with JSON for data storage
 - Writing automated tests using Pytest
-- Comparing snapshots to identify integrity changes
 - Continuous monitoring techniques
 - Security alert generation
 - Configuration management using JSON
 - Real-time file integrity monitoring
+- Dashboard development with Streamlit
+- Security reporting and analytics
 
 ---
 
 ## Future Improvements
 
-- Dashboard visualization
-- Integrity report generation
-- Security analytics
-- Timeline-based change tracking
 - Email notifications
-- Exportable monitoring reports
+- Database-backed event storage
+- Multi-folder monitoring
+- Cloud-based monitoring
+- User authentication
+- PDF report export
+- Threat severity classification
 
-
-These enhancements will be implemented in future phases of the FileWatch project.
+These enhancements may be implemented in future versions of FileWatch.
 
 ---
+
 
 ## Author
 

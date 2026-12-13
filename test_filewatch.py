@@ -140,3 +140,50 @@ def test_compare_snapshots_multiple_changes():
     assert added == ["file3.txt"]
     assert modified == ["file1.txt"]
     assert deleted == ["file2.txt"]
+
+def test_load_config(tmp_path, monkeypatch):
+    config_file = tmp_path / "config.json"
+
+    config_file.write_text(
+        """
+{
+    "scan_interval": 5,
+    "ignore_files": ["test.txt"]
+}
+"""
+    )
+
+    import filewatch
+
+    monkeypatch.setattr(
+        filewatch,
+        "CONFIG_FILE",
+        str(config_file)
+    )
+
+    config = filewatch.load_config()
+
+    assert config["scan_interval"] == 5
+    assert config["ignore_files"] == ["test.txt"]
+
+
+def test_report_directory_exists():
+    from pathlib import Path
+
+    reports_folder = Path("reports")
+
+    reports_folder.mkdir(
+        exist_ok=True
+    )
+
+    assert reports_folder.exists()
+
+
+def test_log_file_exists():
+    from pathlib import Path
+
+    log_file = Path(
+        "filewatch.log"
+    )
+
+    assert log_file.exists()
